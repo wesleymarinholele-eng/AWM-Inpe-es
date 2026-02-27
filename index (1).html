@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AWM Inspeções – Especialistas em inspeção industrial, NR-13, ensaios não destrutivos e auditorias de segurança em Minas Gerais. Atendemos Vale, mineradoras, construção civil e indústria." />
+  <meta name="keywords" content="inspeção industrial, NR-13, ensaios não destrutivos, END, caldeiras, vasos de pressão, auditoria segurança, inspeção Minas Gerais, inspeção Vale, AWM inspeções" />
+  <meta name="author" content="AWM Inspeções" />
+  <meta property="og:title" content="AWM Inspeções – Excelência em Inspeção Industrial" />
+  <meta property="og:description" content="Inspeção industrial, NR-13, END e auditorias de segurança em Minas Gerais. Atendemos grandes empresas como Vale e ArcelorMittal." />
+  <meta property="og:type" content="website" />
+  <title>AWM Inspeções | Inspeção Industrial · NR-13 · END · Minas Gerais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0A1628;
+      --navy-mid:  #112240;
+      --navy-lite: #1A3355;
+      --gold:      #C9A84C;
+      --gold-lite: #E8C97A;
+      --teal:      #0D9488;
+      --teal-lite: #14B8A6;
+      --white:     #FFFFFF;
+      --off-white: #F4F6F8;
+      --gray:      #8899AA;
+      --light:     #E2E8F0;
+      --text:      #334155;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+
+    /* Logo */
+    .awm-logo-svg { display:flex; align-items:center; gap:.5rem; text-decoration:none; }
+    .logo-icon { width:36px; height:36px; }
+
+    /* Service images */
+    .service-img { width:100%; height:140px; object-fit:cover; margin-bottom:1rem; display:block; }
+
+    /* Section image strip */
+    .img-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:3.5rem; }
+    .img-strip img { width:100%; height:180px; object-fit:cover; }
+    .img-strip-caption { font-size:.75rem; color:var(--gray); margin-top:.4rem; text-align:center; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw; height: 64px;
+      background: rgba(10,22,40,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem; letter-spacing: 4px; color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--light); font-size: .85rem; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--navy);
+      padding: .45rem 1.2rem; font-weight: 700; font-size: .8rem;
+      letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--gold-lite); transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); display: block; transition: .3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 6vw 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(135deg, rgba(10,22,40,0.93) 40%, rgba(26,51,85,0.80) 100%),
+        url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0; opacity: .06;
+      background-image:
+        linear-gradient(var(--gold) 1px, transparent 1px),
+        linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold); font-size: .72rem; font-weight: 700;
+      letter-spacing: 4px; text-transform: uppercase;
+      padding: .35rem 1rem; margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      line-height: .95; letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title .gold { color: var(--gold); }
+    .hero-subtitle {
+      font-size: 1rem; font-weight: 300; color: var(--light);
+      max-width: 480px; line-height: 1.7; margin-bottom: 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--navy);
+      padding: .9rem 2rem; font-weight: 700; font-size: .85rem;
+      letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+      transition: all .25s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-lite); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.35); }
+    .btn-outline {
+      border: 1px solid var(--teal); color: var(--teal-lite);
+      padding: .9rem 2rem; font-weight: 600; font-size: .85rem;
+      letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+      transition: all .25s; display: inline-block;
+    }
+    .btn-outline:hover { background: var(--teal); color: var(--white); transform: translateY(-2px); }
+    .hero-right { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; }
+    .hero-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; width: 100%; max-width: 380px;
+    }
+    .stat-card {
+      background: rgba(26,51,85,.6);
+      border: 1px solid rgba(201,168,76,.2);
+      padding: 1.8rem 1.5rem;
+      backdrop-filter: blur(8px);
+      position: relative; overflow: hidden;
+      transition: transform .3s, border-color .3s;
+    }
+    .stat-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--gold);
+    }
+    .stat-card:nth-child(2)::before { background: var(--teal); }
+    .stat-card:nth-child(3)::before { background: var(--teal); }
+    .stat-card:nth-child(4)::before { background: var(--gold); }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem; color: var(--gold-lite);
+      line-height: 1;
+    }
+    .stat-card:nth-child(2) .stat-num,
+    .stat-card:nth-child(3) .stat-num { color: var(--teal-lite); }
+    .stat-lbl { font-size: .78rem; font-weight: 600; color: var(--gray); letter-spacing: 1px; margin-top: .3rem; text-transform: uppercase; }
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: var(--gray); font-size: .7rem; letter-spacing: 3px; text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint::after {
+      content: ''; display: block; width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gray), transparent);
+    }
+    @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 7rem 6vw; }
+    .section-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: 5px;
+      text-transform: uppercase; color: var(--gold); margin-bottom: .8rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      letter-spacing: 1px; line-height: 1.1; margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1rem; font-weight: 300; color: var(--gray);
+      max-width: 560px; line-height: 1.7; margin-bottom: 3.5rem;
+    }
+
+    /* ── SERVICES ── */
+    #servicos { background: var(--navy-mid); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--navy-lite);
+      border: 1px solid rgba(255,255,255,.06);
+      padding: 2rem 1.8rem; position: relative; overflow: hidden;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    }
+    .service-card:nth-child(odd)::before { background: var(--teal); }
+    .service-card:nth-child(even)::before { background: var(--gold); }
+    .service-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,.3); box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+    .service-icon {
+      font-size: 2rem; margin-bottom: 1.2rem; display: block;
+    }
+    .service-title {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
+      letter-spacing: 1px; margin-bottom: .8rem; color: var(--white);
+    }
+    .service-desc { font-size: .9rem; font-weight: 300; color: var(--gray); line-height: 1.7; }
+
+    /* ── NR SECTION ── */
+    #normas { background: var(--navy); }
+    .normas-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; }
+    .nr13-hero {
+      background: var(--navy-mid);
+      border: 1px solid rgba(201,168,76,.2);
+      padding: 3rem 2.5rem; text-align: center; position: relative;
+    }
+    .nr13-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gold); }
+    .nr-big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem; line-height: 1; color: var(--white); letter-spacing: 4px;
+    }
+    .nr-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 9rem; line-height: .9; color: var(--gold);
+    }
+    .nr13-sub { font-size: .9rem; color: var(--gray); margin: 1rem 0 2rem; line-height: 1.6; }
+    .nr13-list { text-align: left; }
+    .nr13-list li {
+      display: flex; align-items: flex-start; gap: .8rem;
+      font-size: .9rem; font-weight: 300; color: var(--light);
+      margin-bottom: .7rem; list-style: none;
+    }
+    .nr13-list li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: .05rem; }
+    .nr-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+    .nr-card {
+      background: var(--navy-mid);
+      border-left: 4px solid var(--teal);
+      padding: 1.5rem 1.8rem;
+      transition: border-color .2s, background .2s;
+    }
+    .nr-card:hover { background: var(--navy-lite); border-color: var(--gold); }
+    .nr-card-title {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem;
+      color: var(--teal-lite); margin-bottom: .3rem; letter-spacing: 1px;
+    }
+    .nr-card-name { font-weight: 600; font-size: .95rem; color: var(--white); margin-bottom: .5rem; }
+    .nr-card-desc { font-size: .88rem; font-weight: 300; color: var(--gray); line-height: 1.6; }
+    .nr-note {
+      background: var(--navy-mid); border: 1px solid rgba(201,168,76,.2);
+      padding: 1.2rem 1.5rem; margin-top: 1.2rem; font-size: .88rem;
+      font-style: italic; color: var(--light); line-height: 1.6;
+    }
+
+    /* ── METODOLOGIA ── */
+    #metodologia { background: var(--navy-mid); }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .step-card {
+      background: var(--navy-lite);
+      border: 1px solid rgba(255,255,255,.05);
+      padding: 2rem 1.5rem; position: relative;
+      transition: transform .3s;
+    }
+    .step-card:hover { transform: translateY(-4px); }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif; font-size: 4rem;
+      line-height: 1; position: absolute; top: 1rem; right: 1.2rem;
+      opacity: .08; color: var(--white);
+    }
+    .step-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .step-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 1px; margin-bottom: .7rem; }
+    .step-desc { font-size: .88rem; font-weight: 300; color: var(--gray); line-height: 1.7; }
+    .step-bar {
+      position: absolute; bottom: 0; left: 0; height: 3px; width: 100%;
+    }
+
+    /* ── SETORES ── */
+    #setores { background: var(--navy); }
+    .setores-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .setor-card {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,.05);
+      padding: 1.5rem; transition: border-color .2s, background .2s;
+    }
+    .setor-card:hover { border-color: var(--gold); background: var(--navy-lite); }
+    .setor-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .setor-title { font-weight: 700; font-size: .95rem; margin-bottom: .3rem; }
+    .setor-sub { font-size: .82rem; font-weight: 300; color: var(--gray); }
+
+    /* ── DIFERENCIAIS ── */
+    #diferenciais { background: var(--navy-mid); }
+    .dif-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .dif-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .dif-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .dif-dot {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--navy-lite); border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .dif-text-title { font-weight: 700; font-size: .95rem; margin-bottom: .3rem; }
+    .dif-text-desc { font-size: .87rem; font-weight: 300; color: var(--gray); line-height: 1.65; }
+    .dif-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .dif-stat {
+      background: var(--navy-lite);
+      border: 1px solid rgba(255,255,255,.06);
+      padding: 2rem; text-align: center; position: relative;
+    }
+    .dif-stat::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+    .dif-stat:nth-child(1)::before, .dif-stat:nth-child(4)::before { background: var(--gold); }
+    .dif-stat:nth-child(2)::before, .dif-stat:nth-child(3)::before { background: var(--teal); }
+    .dif-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: var(--gold-lite); line-height: 1; }
+    .dif-stat:nth-child(2) .dif-stat-num,
+    .dif-stat:nth-child(3) .dif-stat-num { color: var(--teal-lite); }
+    .dif-stat-lbl { font-size: .78rem; font-weight: 600; color: var(--gray); margin-top: .5rem; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── CTA BANNER ── */
+    #cta {
+      background: var(--navy-lite);
+      border-top: 3px solid var(--gold);
+      border-bottom: 1px solid rgba(201,168,76,.15);
+      padding: 5rem 6vw; text-align: center;
+    }
+    .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      letter-spacing: 2px; margin-bottom: 1.2rem;
+    }
+    .cta-sub { font-size: 1rem; font-weight: 300; color: var(--gray); max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .cta-btns { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+
+    /* ── CONTATO ── */
+    #contato { background: var(--navy); }
+    .contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .contato-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contato-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .contato-dot {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: var(--gold); display: flex; align-items: center;
+      justify-content: center; font-size: 1.2rem;
+    }
+    .contato-label { font-size: .72rem; font-weight: 700; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: .3rem; }
+    .contato-value { font-size: 1.1rem; font-weight: 600; }
+    .contato-value a { color: var(--white); text-decoration: none; transition: color .2s; }
+    .contato-value a:hover { color: var(--gold); }
+    .contato-note { font-size: .82rem; color: var(--gray); margin-top: .2rem; }
+    .contato-form { display: flex; flex-direction: column; gap: 1rem; }
+    .contato-form input,
+    .contato-form textarea {
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,.1);
+      color: var(--white); padding: 1rem 1.2rem;
+      font-family: 'Barlow', sans-serif; font-size: .95rem;
+      outline: none; transition: border-color .2s; resize: none;
+    }
+    .contato-form input:focus,
+    .contato-form textarea:focus { border-color: var(--gold); }
+    .contato-form textarea { height: 120px; }
+    .contato-form ::placeholder { color: var(--gray); }
+    .whatsapp-btn {
+      display: flex; align-items: center; justify-content: center; gap: .7rem;
+      background: #25D366; color: var(--navy);
+      padding: 1rem; font-weight: 700; font-size: .9rem;
+      letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+      transition: all .25s;
+    }
+    .whatsapp-btn:hover { background: #20BD5A; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.35); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060e1a;
+      border-top: 1px solid rgba(201,168,76,.15);
+      padding: 2.5rem 6vw;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 4px; }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy { font-size: .8rem; color: var(--gray); }
+    .footer-nrs { font-size: .78rem; color: var(--gray); letter-spacing: 1px; }
+
+    /* ── FLOATING WA BUTTON ── */
+    .float-wa {
+      position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 999;
+      width: 58px; height: 58px; background: #25D366;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,.5);
+      transition: transform .25s, box-shadow .25s;
+      animation: pulse-wa 2.5s infinite;
+    }
+    .float-wa:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,.7); animation: none; }
+    .float-wa svg { width: 30px; height: 30px; fill: var(--navy); }
+    @keyframes pulse-wa {
+      0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,.5); }
+      50% { box-shadow: 0 4px 30px rgba(37,211,102,.85), 0 0 0 10px rgba(37,211,102,.1); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; padding-top: 120px; text-align: center; }
+      .hero-subtitle { margin: 0 auto 2.5rem; }
+      .hero-btns { justify-content: center; }
+      .hero-right { margin-top: 3rem; }
+      .hero-stats { max-width: 100%; }
+      .services-grid, .steps-grid, .setores-grid { grid-template-columns: 1fr 1fr; }
+      .normas-layout, .dif-layout, .contato-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 580px) {
+      .services-grid, .steps-grid, .setores-grid, .dif-stats, .hero-stats { grid-template-columns: 1fr; }
+      section { padding: 5rem 5vw; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up:nth-child(2) { transition-delay: .1s; }
+    .fade-up:nth-child(3) { transition-delay: .2s; }
+    .fade-up:nth-child(4) { transition-delay: .3s; }
+    .fade-up:nth-child(5) { transition-delay: .4s; }
+    .fade-up:nth-child(6) { transition-delay: .5s; }
+  </style>
+</head>
+<body>
+
+<!-- ── FLOATING WHATSAPP ── -->
+<a class="float-wa" href="https://wa.me/5531987372154?text=Olá!%20Gostaria%20de%20solicitar%20uma%20proposta%20da%20AWM%20Inspeções." target="_blank" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <a class="nav-logo" href="#hero">
+    <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="36" height="36" fill="#0A1628"/>
+      <rect x="0" y="0" width="5" height="36" fill="#C9A84C"/>
+      <text x="8" y="24" font-family="Arial Black" font-weight="900" font-size="16" fill="white">AWM</text>
+    </svg>
+    AWM <span>INSPEÇÕES</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#normas">NR-13</a></li>
+    <li><a href="#metodologia">Metodologia</a></li>
+    <li><a href="#setores">Setores</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/5531987372154?text=Olá!%20Gostaria%20de%20solicitar%20uma%20proposta%20da%20AWM%20Inspeções." target="_blank">Solicitar Proposta</a>
+  <div class="hamburger" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Inspeção Industrial · Minas Gerais</div>
+    <h1 class="hero-title">
+      SEGURANÇA<br>
+      QUE VOCÊ<br>
+      <span class="gold">PODE CONFIAR</span>
+    </h1>
+    <p class="hero-subtitle">
+      Especialistas em inspeção industrial, NR-13, ensaios não destrutivos e auditorias de segurança. Atendemos grandes operações em todo o Brasil com rigor técnico e conformidade legal.
+    </p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="https://wa.me/5531987372154?text=Olá!%20Gostaria%20de%20solicitar%20uma%20proposta%20da%20AWM%20Inspeções." target="_blank">💬 Solicitar Proposta</a>
+      <a class="btn-outline" href="#servicos">Ver Serviços</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">10+</div>
+        <div class="stat-lbl">Anos de Mercado</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">500+</div>
+        <div class="stat-lbl">Projetos Entregues</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-lbl">Conformidade Legal</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">24h</div>
+        <div class="stat-lbl">Suporte Técnico</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Rolar</div>
+</section>
+
+<!-- ── SERVIÇOS ── -->
+<section id="servicos">
+  <div class="section-label">Portfólio Completo</div>
+  <h2 class="section-title">NOSSOS SERVIÇOS</h2>
+  <p class="section-sub">Do planejamento ao relatório final, entregamos inspeções precisas que protegem seus ativos e garantem conformidade total.</p>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <img class="service-img" src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=600&q=70" alt="" loading="lazy" /><span class="service-icon">🏭</span>
+      <div class="service-title">Inspeção Industrial</div>
+      <div class="service-desc">Avaliação detalhada de instalações industriais para identificar e corrigir riscos operacionais e estruturais antes que causem paradas ou acidentes.</div>
+    </div>
+    <div class="service-card fade-up">
+      <img class="service-img" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=70" alt="" loading="lazy" /><span class="service-icon">🏗️</span>
+      <div class="service-title">Inspeção de Construção</div>
+      <div class="service-desc">Supervisão em todas as fases construtivas garantindo integridade estrutural e conformidade técnica com as normas vigentes.</div>
+    </div>
+    <div class="service-card fade-up">
+      <img class="service-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=70" alt="" loading="lazy" /><span class="service-icon">🔬</span>
+      <div class="service-title">Ensaios Não Destrutivos</div>
+      <div class="service-desc">Ultrassom, líquidos penetrantes, partículas magnéticas, gamagrafia e termografia para examinar materiais sem interrupção operacional.</div>
+    </div>
+    <div class="service-card fade-up">
+      <img class="service-img" src="https://images.unsplash.com/photo-1580983559367-0dc2f8934365?w=600&q=70" alt="" loading="lazy" /><span class="service-icon">🛡️</span>
+      <div class="service-title">Auditorias de Segurança</div>
+      <div class="service-desc">Verificações completas para assegurar que todos os procedimentos de segurança estejam efetivamente em prática e documentados.</div>
+    </div>
+    <div class="service-card fade-up">
+      <img class="service-img" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=70" alt="" loading="lazy" /><span class="service-icon">📋</span>
+      <div class="service-title">Certificações</div>
+      <div class="service-desc">Serviços de certificação atestando conformidade com padrões nacionais (ABNT) e internacionais (ISO), incluindo emissão de laudos.</div>
+    </div>
+    <div class="service-card fade-up">
+      <img class="service-img" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=70" alt="" loading="lazy" /><span class="service-icon">📄</span>
+      <div class="service-title">Relatórios Técnicos</div>
+      <div class="service-desc">Documentação completa com laudos técnicos detalhados, recomendações precisas e rastreabilidade total para auditorias futuras.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NR-13 ── -->
+<section id="normas">
+  <div class="section-label">Normas Regulamentadoras</div>
+  <h2 class="section-title">ESPECIALISTAS EM NR-13</h2>
+  <p class="section-sub">Garantimos conformidade total com as normas do Ministério do Trabalho, essenciais para operações industriais de grande porte.</p>
+  <div class="normas-layout">
+    <div class="nr13-hero">
+      <div class="nr-big">NR</div>
+      <div class="nr-num">13</div>
+      <div class="nr13-sub">Caldeiras, Vasos de Pressão<br>e Tubulações Industriais</div>
+      <ul class="nr13-list">
+        <li>Inspeção periódica obrigatória de caldeiras</li>
+        <li>Prontuário completo de vasos de pressão</li>
+        <li>PMTA — Plano de Manutenção e Inspeção</li>
+        <li>Responsável técnico habilitado (CREA)</li>
+        <li>Categorização e documentação de equipamentos</li>
+      </ul>
+    </div>
+    <div>
+      <div class="nr-cards">
+        <div class="nr-card">
+          <div class="nr-card-title">NR-10</div>
+          <div class="nr-card-name">Segurança em Instalações Elétricas</div>
+          <div class="nr-card-desc">Segurança em instalações e serviços em eletricidade, prevenção de acidentes elétricos em ambientes industriais.</div>
+        </div>
+        <div class="nr-card">
+          <div class="nr-card-title">NR-12</div>
+          <div class="nr-card-name">Segurança em Máquinas e Equipamentos</div>
+          <div class="nr-card-desc">Segurança no trabalho com máquinas industriais, adequação e prevenção de riscos mecânicos em operações.</div>
+        </div>
+        <div class="nr-card">
+          <div class="nr-card-title">NR-33</div>
+          <div class="nr-card-name">Trabalho em Espaços Confinados</div>
+          <div class="nr-card-desc">Segurança e saúde nos trabalhos em espaços confinados com controle rigoroso de riscos atmosféricos e físicos.</div>
+        </div>
+      </div>
+      <div class="nr-note">
+        ⚖️ Atuamos em conformidade com todas as NRs do Ministério do Trabalho, garantindo segurança jurídica e operacional para empresas de qualquer porte.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── METODOLOGIA ── -->
+<section id="metodologia">
+  <div class="section-label">Nossa Abordagem</div>
+  <h2 class="section-title">METODOLOGIA DE TRABALHO</h2>
+  <p class="section-sub">Processo sistemático em 6 etapas que garante máxima qualidade, precisão e rastreabilidade em cada projeto.</p>
+  <div class="steps-grid">
+    <div class="step-card fade-up" style="border-top:3px solid var(--teal)">
+      <div class="step-num">01</div>
+      <div class="step-icon">🔍</div>
+      <div class="step-title">Análise Preliminar</div>
+      <div class="step-desc">Revisão de documentos técnicos, identificação de áreas críticas e planejamento detalhado do cronograma de inspeção.</div>
+    </div>
+    <div class="step-card fade-up" style="border-top:3px solid var(--gold)">
+      <div class="step-num">02</div>
+      <div class="step-icon">📐</div>
+      <div class="step-title">Planejamento</div>
+      <div class="step-desc">Definição dos métodos, alocação de recursos humanos e materiais, e estabelecimento dos protocolos de segurança.</div>
+    </div>
+    <div class="step-card fade-up" style="border-top:3px solid var(--teal)">
+      <div class="step-num">03</div>
+      <div class="step-icon">⚙️</div>
+      <div class="step-title">Execução</div>
+      <div class="step-desc">Inspeção visual, ensaios END, medições precisas e documentação fotográfica e técnica completa em campo.</div>
+    </div>
+    <div class="step-card fade-up" style="border-top:3px solid var(--gold)">
+      <div class="step-num">04</div>
+      <div class="step-icon">📊</div>
+      <div class="step-title">Análise e Relatórios</div>
+      <div class="step-desc">Interpretação de resultados, comparação com normas aplicáveis e elaboração de laudos técnicos com recomendações.</div>
+    </div>
+    <div class="step-card fade-up" style="border-top:3px solid var(--teal)">
+      <div class="step-num">05</div>
+      <div class="step-icon">✅</div>
+      <div class="step-title">Revisão e Acompanhamento</div>
+      <div class="step-desc">Revisão conjunta com o cliente, plano de ações corretivas e monitoramento periódico dos resultados.</div>
+    </div>
+    <div class="step-card fade-up" style="border-top:3px solid var(--gold)">
+      <div class="step-num">06</div>
+      <div class="step-icon">💡</div>
+      <div class="step-title">Melhoria Contínua</div>
+      <div class="step-desc">Formação técnica contínua, investimento em tecnologia e incorporação de feedbacks para aprimoramento constante.</div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Image strip -->
+  <div style="padding:0 6vw 3rem; background:var(--navy);">
+    <div class="img-strip">
+      <div>
+        <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=800&q=80" alt="Inspeção industrial" style="width:100%;height:200px;object-fit:cover;">
+        <div class="img-strip-caption">Inspeção Industrial</div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Obras e construção" style="width:100%;height:200px;object-fit:cover;">
+        <div class="img-strip-caption">Inspeção de Obras</div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80" alt="Tecnologia END" style="width:100%;height:200px;object-fit:cover;">
+        <div class="img-strip-caption">Ensaios Não Destrutivos</div>
+      </div>
+    </div>
+  </div>
+
+<!-- ── SETORES ── -->
+<section id="setores">
+  <div class="section-label">Diversidade de Atuação</div>
+  <h2 class="section-title">SETORES ATENDIDOS</h2>
+  <p class="section-sub">Presença consolidada nos principais segmentos industriais do Brasil.</p>
+  <div class="setores-grid">
+    <div class="setor-card fade-up">
+      <span class="setor-icon">⛏️</span>
+      <div><div class="setor-title">Mineração & Siderurgia</div><div class="setor-sub">Vale, ArcelorMittal e grandes mineradoras</div></div>
+    </div>
+    <div class="setor-card fade-up">
+      <span class="setor-icon">🏗️</span>
+      <div><div class="setor-title">Construção Civil Industrial</div><div class="setor-sub">Obras de grande porte e infraestrutura</div></div>
+    </div>
+    <div class="setor-card fade-up">
+      <span class="setor-icon">🛢️</span>
+      <div><div class="setor-title">Petróleo & Gás</div><div class="setor-sub">Refinarias, oleodutos e instalações offshore</div></div>
+    </div>
+    <div class="setor-card fade-up">
+      <span class="setor-icon">⚡</span>
+      <div><div class="setor-title">Energia Elétrica</div><div class="setor-sub">Usinas, subestações e linhas de transmissão</div></div>
+    </div>
+    <div class="setor-card fade-up">
+      <span class="setor-icon">🏭</span>
+      <div><div class="setor-title">Indústria Química & Farmacêutica</div><div class="setor-sub">Plantas industriais e equipamentos críticos</div></div>
+    </div>
+    <div class="setor-card fade-up">
+      <span class="setor-icon">🚛</span>
+      <div><div class="setor-title">Logística & Armazenagem</div><div class="setor-sub">Estruturas, silos e instalações de estocagem</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DIFERENCIAIS ── -->
+<section id="diferenciais">
+  <div class="section-label">Por que escolher a AWM?</div>
+  <h2 class="section-title">NOSSOS DIFERENCIAIS</h2>
+  <div class="dif-layout">
+    <div class="dif-list">
+      <div class="dif-item fade-up">
+        <div class="dif-dot">🎓</div>
+        <div><div class="dif-text-title">Equipe Certificada pelo CREA</div><div class="dif-text-desc">Engenheiros e inspetores com habilitação técnica, treinamento contínuo e capacidade para emitir ART.</div></div>
+      </div>
+      <div class="dif-item fade-up">
+        <div class="dif-dot">⚡</div>
+        <div><div class="dif-text-title">Resposta Rápida a Emergências</div><div class="dif-text-desc">Atendimento urgente a paradas industriais e emergências técnicas com mobilização em horas.</div></div>
+      </div>
+      <div class="dif-item fade-up">
+        <div class="dif-dot">📑</div>
+        <div><div class="dif-text-title">Relatórios Padronizados</div><div class="dif-text-desc">Laudos no padrão exigido por grandes empresas, facilitando auditorias internas e processos regulatórios.</div></div>
+      </div>
+      <div class="dif-item fade-up">
+        <div class="dif-dot">📍</div>
+        <div><div class="dif-text-title">Base em MG · Atendimento Nacional</div><div class="dif-text-desc">Sediados em Minas Gerais com capacidade de atendimento em todo o território brasileiro.</div></div>
+      </div>
+    </div>
+    <div class="dif-stats">
+      <div class="dif-stat fade-up"><div class="dif-stat-num">10+</div><div class="dif-stat-lbl">Anos de Experiência</div></div>
+      <div class="dif-stat fade-up"><div class="dif-stat-num">500+</div><div class="dif-stat-lbl">Projetos Entregues</div></div>
+      <div class="dif-stat fade-up"><div class="dif-stat-num">100%</div><div class="dif-stat-lbl">Conformidade Legal</div></div>
+      <div class="dif-stat fade-up"><div class="dif-stat-num">24h</div><div class="dif-stat-lbl">Suporte Técnico</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+<section id="cta">
+  <div class="section-label" style="text-align:center">Pronto para começar?</div>
+  <h2 class="cta-title">ELEVE O PADRÃO DAS<br>SUAS INSPEÇÕES</h2>
+  <p class="cta-sub">Fale com nossa equipe técnica e descubra como podemos garantir segurança, conformidade e eficiência para sua operação.</p>
+  <div class="cta-btns">
+    <a class="btn-primary" href="https://wa.me/5531987372154?text=Olá!%20Gostaria%20de%20solicitar%20uma%20proposta%20da%20AWM%20Inspeções." target="_blank">💬 Falar no WhatsApp</a>
+    <a class="btn-outline" href="#contato">Enviar Mensagem</a>
+  </div>
+</section>
+
+<!-- ── CONTATO ── -->
+<section id="contato">
+  <div class="section-label">Fale Conosco</div>
+  <h2 class="section-title">ENTRE EM CONTATO</h2>
+  <div class="contato-grid">
+    <div class="contato-info">
+      <div class="contato-item">
+        <div class="contato-dot">📱</div>
+        <div>
+          <div class="contato-label">WhatsApp / Telefone</div>
+          <div class="contato-value"><a href="https://wa.me/5531987372154?text=Olá!%20Gostaria%20de%20solicitar%20uma%20proposta%20da%20AWM%20Inspeções." target="_blank">(31) 98737-2154</a></div>
+          <div class="contato-note">Resposta em até 2 horas</div>
+        </div>
+      </div>
+      <div class="contato-item">
+        <div class="contato-dot" style="background:var(--teal)">✉️</div>
+        <div>
+          <div class="contato-label">E-mail</div>
+          <div class="contato-value"><a href="/cdn-cgi/l/email-protection#661103150a031f0b07140f080e090a030a0326010b070f0a4805090b"><span class="__cf_email__" data-cfemail="720517011e170b1f13001b1c1a1d1e171e1732151f131b1e5c111d1f">[email&#160;protected]</span></a></div>
+          <div class="contato-note">Propostas e orçamentos</div>
+        </div>
+      </div>
+      <div class="contato-item">
+        <div class="contato-dot" style="background:var(--navy-lite); border:1px solid var(--gold)">📍</div>
+        <div>
+          <div class="contato-label">Localização</div>
+          <div class="contato-value">Minas Gerais — Brasil</div>
+          <div class="contato-note">Atendimento a todo o território nacional</div>
+        </div>
+      </div>
+      <a class="whatsapp-btn" href="https://wa.me/5531987372154?text=Olá!%20Gostaria%20de%20solicitar%20uma%20proposta%20da%20AWM%20Inspeções." target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#0A1628"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        SOLICITAR PROPOSTA NO WHATSAPP
+      </a>
+    </div>
+    <div>
+      <form class="contato-form" onsubmit="enviarWhatsApp(event)">
+        <input type="text" id="nome" placeholder="Seu nome e empresa" required />
+        <input type="text" id="servico" placeholder="Serviço de interesse (ex: NR-13, END, Auditoria)" />
+        <textarea id="mensagem" placeholder="Descreva brevemente sua necessidade..."></textarea>
+        <button type="submit" class="btn-primary" style="border:none;cursor:pointer;text-align:center;padding:1rem">
+          Enviar via WhatsApp →
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">AWM <span>INSPEÇÕES</span></div>
+  <div class="footer-copy">© 2024 AWM Inspeções · Todos os direitos reservados</div>
+  <div class="footer-nrs">ISO · NR-13 · NR-10 · NR-12 · NR-33 · ABNT</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Mobile menu
+  function toggleMenu(btn) {
+    const links = document.querySelector('.nav-links');
+    const cta = document.querySelector('.nav-cta');
+    const open = links.style.display === 'flex';
+    links.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#0A1628;padding:1.5rem 6vw;gap:1.2rem;border-bottom:1px solid rgba(201,168,76,.2)';
+    cta.style.cssText = open ? '' : 'display:block;margin:0 6vw 1rem';
+  }
+
+  // WhatsApp form
+  function enviarWhatsApp(e) {
+    e.preventDefault();
+    const nome = document.getElementById('nome').value;
+    const servico = document.getElementById('servico').value;
+    const msg = document.getElementById('mensagem').value;
+    const texto = encodeURIComponent(`Olá! Sou ${
